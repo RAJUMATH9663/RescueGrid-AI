@@ -1,0 +1,19 @@
+{
+  "name": "rescuegrid-ai",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies":{"concurrently":"^9.2.1"},
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "start": "concurrently -k -n API,WEB \"npm run start -w backend\" \"npm run start -w frontend\"",
+    "test": "npm run test -w backend"
+  }
+}
