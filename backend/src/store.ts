@@ -43,7 +43,7 @@ export class IncidentStore {
   private readonly db: DatabaseSync;
 
   constructor() {
-    const file = process.env.SQLITE_PATH || resolve('data', 'rescuegrid.sqlite');
+    const file = process.env.SQLITE_PATH || (process.env.VERCEL ? '/tmp/rescuegrid.sqlite' : resolve('data', 'rescuegrid.sqlite'));
     if (file !== ':memory:') mkdirSync(dirname(resolve(file)), { recursive: true });
     this.db = new DatabaseSync(file, { timeout: 5000 });
     this.db.exec(`
